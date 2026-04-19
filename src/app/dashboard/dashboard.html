@@ -1,0 +1,99 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>ComradeTracker</h1>
+    <p>Manage your campus survival funds</p>
+  </header>
+  
+  <app-balance-card></app-balance-card>
+
+  @if (totalAllowance() === 0) {
+    <div class="form-section">
+      <h3>Set Your Starting Allowance</h3>
+      <div class="input-group">
+        <input 
+          type="number" 
+          [(ngModel)]="newAllowanceAmount" 
+          placeholder="Amount (KES)" 
+        />
+        <input 
+          type="date" 
+          [(ngModel)]="newAllowanceDate" 
+        />
+        <button (click)="onSetAllowance()" class="btn-primary">Set Allowance</button>
+      </div>
+    </div>
+  } @else {
+    <div class="form-section">
+      <h3>Top Up Allowance</h3>
+      <div class="input-group">
+        <input 
+          type="number" 
+          [(ngModel)]="topUpAmount" 
+          placeholder="Extra Amount (KES)" 
+        />
+        <input 
+          type="date" 
+          [(ngModel)]="topUpDate" 
+        />
+        <button (click)="onTopUpAllowance()" class="btn-primary" style="background-color: #10b981;">Add Funds</button>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Add New Expense</h3>
+      <div class="input-group">
+        <input 
+          type="text" 
+          [(ngModel)]="newExpenseTitle" 
+          placeholder="e.g. Printing, Rolex, Fare" 
+        />
+        <input 
+          type="number" 
+          [(ngModel)]="newExpenseAmount" 
+          placeholder="Amount (KES)" 
+        />
+        <input 
+          type="date" 
+          [(ngModel)]="newExpenseDate" 
+        />
+        <button (click)="onAddExpense()" class="btn-primary">Add Expense</button>
+      </div>
+    </div>
+
+    <div class="ledgers-container">
+      <div class="ledger">
+        <h3>Funding Ledger</h3>
+        <ul>
+          @for (record of allowanceRecords(); track record.id) {
+            <li class="ledger-item">
+              <div class="ledger-details">
+                <span class="ledger-title">{{ record.type }} Allowance</span>
+                <span class="ledger-date">{{ record.date }}</span>
+              </div>
+              <span class="ledger-amount income">+ KES {{ record.amount }}</span>
+            </li>
+          } @empty {
+            <li class="empty-state">No funding records.</li>
+          }
+        </ul>
+      </div>
+
+      <div class="ledger">
+        <h3>Expense Ledger</h3>
+        <ul>
+          @for (expense of expenses(); track expense.id) {
+            <li class="ledger-item">
+              <div class="ledger-details">
+                <span class="ledger-title">{{ expense.title }}</span>
+                <span class="ledger-date">{{ expense.date }}</span>
+              </div>
+              <span class="ledger-amount expense">- KES {{ expense.amount }}</span>
+            </li>
+          } @empty {
+            <li class="empty-state">No expenses recorded yet.</li>
+          }
+        </ul>
+      </div>
+    </div>
+  }
+</div>

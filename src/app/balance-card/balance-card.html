@@ -1,0 +1,27 @@
+<div class="card">
+  <h2>Comrade Balance</h2>
+  <div class="stats">
+    <div class="stat-item">
+      <span>Total Allowance</span>
+      <strong>KES {{ totalAllowance() }}</strong>
+    </div>
+    <div class="stat-item">
+      <span>Total Spent</span>
+      <strong>KES {{ totalSpent() }}</strong>
+    </div>
+  </div>
+
+  @if (remainingBalance() < 500 && totalAllowance() > 0) {
+    <div class="status warning">
+      Warning! You are running dangerously low on funds.
+    </div>
+  } @else if (totalAllowance() > 0) {
+    <div class="status safe">
+      Remaining: KES {{ remainingBalance() }}
+    </div>
+  } @else {
+    <div class="status neutral">
+      Please set your initial allowance to begin tracking.
+    </div>
+  }
+</div>
